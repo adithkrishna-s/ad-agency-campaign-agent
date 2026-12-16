@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+dataset/
+output.csv
+code/cache/
+code/runs/
+code/traces/
+code/evaluation/*.md
+code/evaluation/*.json
