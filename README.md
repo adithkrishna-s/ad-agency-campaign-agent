@@ -38,3 +38,7 @@ python code/evaluation/main.py
 `OFFLINE=1 python code/main.py --cases case_36` checks the pipeline without any API calls.
 
 The challenge dataset belongs to HackerRank and is not included. See [code/README.md](code/README.md) for the full design.
+
+## License
+
+MIT. See [LICENSE](LICENSE). The challenge dataset is not covered by this license.
