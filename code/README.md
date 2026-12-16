@@ -69,7 +69,7 @@ Every task starts on the cheapest model that can do it and escalates only when a
 | Planning agent | `claude-haiku-5-5` → `claude-sonnet-5-5` → `claude-opus-5-5` | escalate after the repair budget is spent |
 | Evaluator judge | `claude-haiku-5-5` via Message Batches (50% price) | |
 
-Prompt caching is on for the stable system prompt and tool list. Override the agent ladder with `AGENT_MODELS=claude-sonnet-5-5,claude-opus-5-5`. `evaluation/usage_report.md` lists calls, tokens and estimated cost per model for the run that produced `output.csv`.
+Prompt caching is on for the stable system prompt and tool list. Override the agent ladder with `AGENT_MODELS=claude-sonnet-5-5,claude-opus-5-5`. A run writes `evaluation/usage_report.md`, which lists calls, tokens and estimated cost per model.
 
 ## Evaluation
 
@@ -81,12 +81,6 @@ Prompt caching is on for the stable system prompt and tool list. Override the ag
 
 The deterministic checks were calibrated on the published worked answers: they report 37/37 PASS on `sample_output.csv` (no false alarms).
 
-## Submitted run
-
-- `output.csv`: 500 rows, all produced by `claude-haiku-5-5` plans that passed the validator. 60 cases ran at agent effort `medium` and 440 at `low` (`AGENT_EFFORT=low`), to stay within a $2.50 total API budget. A spend cap (`MAX_SPEND_USD`) stops new calls when the estimated spend reaches it.
-- Calibration on the 37 worked samples (effort `medium`): 37/37 exact allocations and unallocated amounts.
-- Evaluator on the scored run: PASS 493, WARN 7, FAIL 0 (deterministic checks; see `evaluation/evaluation.md`).
-- Estimated cost of the scored run: about $1.59 (see `evaluation/usage_report.md`).
 
 ## Reproducibility
 
